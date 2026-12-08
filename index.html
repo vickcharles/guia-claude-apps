@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Apps</title>
+<meta name="description" content="Cómo convertir un chat de Claude en una app para tu ordenador, con el prompt del vídeo. Por @vickcreador.">
+<meta property="og:title" content="Convierte un chat de Claude en una app · Guía de @vickcreador">
+<meta property="og:description" content="Paso a paso para instalar una app hecha con Claude en tu ordenador, con el prompt del vídeo y 5 ideas.">
+<meta property="og:image" content="https://vickcharles.github.io/guia-claude-apps/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Una sola columna para leer en el móvil desde un DM: cabecera del creador, cómo se añade un conector,
+   las cinco fichas numeradas como en el reel y, al final, el prompt prometido con su botón de copiar. */
+:root {
+  --bg: #F6F7F9;        /* papel frío, casi blanco */
+  --card: #FFFFFF;
+  --ink: #15171C;
+  --soft: #5B6170;      /* texto secundario con un punto azulado */
+  --line: #E2E5EB;
+  --accent: #E4572E;    /* naranja de los resaltes de los reels */
+  --accent-ink: #FFFFFF;
+  --chip: #FFF1EC;
+  --code: #EEF0F4;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101216; --card: #181B21; --ink: #ECEEF2; --soft: #A2A8B6; --line: #2A2E37;
+    --accent: #FF7A50; --accent-ink: #15171C; --chip: #2B1C17; --code: #22262E; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101216; --card: #181B21; --ink: #ECEEF2; --soft: #A2A8B6; --line: #2A2E37;
+  --accent: #FF7A50; --accent-ink: #15171C; --chip: #2B1C17; --code: #22262E; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px; }
+main { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.creador { display: flex; align-items: center; gap: 12px; }
+.creador img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent); }
+.creador b { display: block; font-weight: 600; }
+.creador small { color: var(--soft); font-size: 13px; }
+.portada { display: flex; flex-direction: column; gap: 14px; }
+.portada h1 { font-size: clamp(34px, 9vw, 48px); line-height: 1.02; font-weight: 800; letter-spacing: -.02em; }
+.portada h1 em { font-style: normal; color: var(--accent); }
+.portada p { color: var(--soft); font-size: 17px; max-width: 34em; }
+.indice { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.indice a { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: var(--ink);
+  font-size: 12px; font-weight: 600; padding: 10px 4px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.indice img { width: 32px; height: 32px; border-radius: 8px; }
+.indice a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.bloque { display: flex; flex-direction: column; gap: 14px; }
+.etiqueta { font: 600 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.bloque > h2 { font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
+.formas { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.forma { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.forma h3 { font-size: 18px; }
+.forma small { color: var(--soft); font-size: 13px; }
+ol.pasos { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.ruta { font-weight: 600; }
+.aviso { background: var(--chip); border-radius: 14px; padding: 12px 14px; font-size: 15px; }
+.ficha { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px; }
+.ficha header { display: flex; align-items: center; gap: 14px; }
+.ficha header img { width: 52px; height: 52px; border-radius: 12px; flex: none; }
+.num { font: 800 15px/1 var(--display); color: var(--accent); }
+.ficha h3 { font-size: 24px; font-weight: 800; line-height: 1.1; }
+.ficha .que { font-size: 17px; }
+.ficha .para { color: var(--soft); }
+.dato { display: flex; flex-direction: column; gap: 6px; }
+.dato > span { font: 600 12px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.chip { display: inline-block; font: 600 12px/1 var(--body); padding: 6px 10px; border-radius: 99px; background: var(--chip); color: var(--accent); align-self: flex-start; }
+.copiable { display: flex; align-items: stretch; gap: 8px; min-width: 0; }
+.copiable code, .copiable pre { flex: 1; min-width: 0; margin: 0; background: var(--code); border-radius: 12px; padding: 12px 14px;
+  font: 500 14px/1.5 var(--mono); overflow-x: auto; white-space: pre; user-select: all; -webkit-user-select: all; }
+.copiable code { white-space: pre-wrap; word-break: break-all; }
+.copiable.columna pre { font-size: 13px; }
+.copiable.texto pre { white-space: pre-wrap; font: 400 15px/1.55 var(--body); user-select: text; -webkit-user-select: text; }
+.copiable.columna { flex-direction: column; }
+button.copiar { flex: none; border: 0; border-radius: 12px; padding: 0 16px; min-height: 44px; background: var(--accent); color: var(--accent-ink);
+  font: 600 14px/1 var(--body); cursor: pointer; }
+.copiable.columna button.copiar { align-self: flex-start; }
+button.copiar.ok { background: var(--ink); color: var(--bg); }
+.requisito { font-size: 15px; color: var(--soft); border-top: 1px solid var(--line); padding-top: 12px; }
+.requisito b { color: var(--ink); }
+.ideas { display: flex; flex-direction: column; gap: 10px; }
+.idea { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px 10px 10px 12px; }
+.idea img { width: 30px; height: 30px; border-radius: 8px; }
+.idea p { font-size: 15px; }
+.idea button.copiar { min-height: 38px; padding: 0 12px; font-size: 13px; }
+.cierre { display: flex; flex-direction: column; gap: 10px; color: var(--soft); font-size: 14px; border-top: 1px solid var(--line); padding-top: 18px; }
+.cierre b { color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) { button.copiar { transition: background .2s; } }
+
+/* Guía Claude Apps: pasos numerados, niveles de permisos y notas */
+.ficha header .paso { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: var(--accent-ink); font: 800 19px/1 var(--display); }
+.notas { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--soft); font-size: 15px; }
+.notas b { color: var(--ink); }
+.notas a, .cierre a { color: var(--accent); }
+.niveles { display: flex; flex-direction: column; gap: 10px; }
+.nivel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.idea .num { justify-self: center; }
+</style>
+
+<body>
+<main>
+  <div class="creador">
+    <img src="data:image/jpeg;base64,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" alt="Foto de Vickler">
+    <div><b>@vickcreador</b><small>La guía del reel «Claude Apps»</small></div>
+  </div>
+
+  <section class="portada">
+    <h1>Convierte un chat de Claude en una <em>app</em> para tu ordenador</h1>
+    <p>Cómo crear una app hablando con Claude, instalarla con un clic y abrirla desde el Dock como cualquier otro programa. Con el prompt exacto del vídeo.</p>
+  </section>
+
+  <section class="bloque">
+    <span class="etiqueta">Antes de empezar</span>
+    <h2>Qué necesitas</h2>
+    <div class="formas">
+      <div class="forma">
+        <h3>La app de Claude</h3>
+        <small>Para Mac o Windows, actualizada</small>
+        <p>«Instalar como app» solo aparece en la app de escritorio, no en la web. Si no lo ves, actualiza Claude.</p>
+      </div>
+      <div class="forma">
+        <h3>Cualquier plan</h3>
+        <small>Está en beta</small>
+        <p>Funciona en todos los planes. En Team viene activado; en Enterprise lo tiene que activar un administrador.</p>
+      </div>
+    </div>
+    <p class="aviso">No hace falta saber programar, ni empaquetar nada, ni una clave de API: la app usa tu cuenta de Claude.</p>
+  </section>
+
+  <section class="bloque">
+    <span class="etiqueta">Paso a paso</span>
+    <h2>De un chat a tu Dock</h2>
+
+    <article class="ficha">
+      <header><span class="paso">1</span><h3>Pídele la app en un chat</h3></header>
+      <p class="que">Abre un chat nuevo en la app de Claude y describe la app que quieres: qué metes, qué te devuelve y cómo te gustaría verlo.</p>
+    </article>
+
+    <article class="ficha">
+      <header><span class="paso">2</span><h3>Pruébala dentro de Claude</h3></header>
+      <p class="que">Claude la construye como un artefacto, en el panel de al lado. Úsala ahí mismo y, si algo no te convence, pídele cambios en el chat.</p>
+    </article>
+
+    <article class="ficha">
+      <header><span class="paso">3</span><h3>Instálala</h3></header>
+      <ol class="pasos">
+        <li>Abre el artefacto y pulsa <span class="ruta">Compartir</span>, arriba a la derecha.</li>
+        <li>Pulsa <b>Instalar como app</b>.</li>
+        <li>Confirma con <b>Instalar</b>.</li>
+      </ol>
+    </article>
+
+    <article class="ficha">
+      <header><span class="paso">4</span><h3>Ábrela como cualquier programa</h3></header>
+      <p class="que">Aparece con su propio icono y se abre en su propia ventana, fuera de Claude. En Mac, haz clic derecho en el icono del Dock › <span class="ruta">Opciones › Mantener en el Dock</span> para tenerla siempre a mano.</p>
+      <p class="para">La primera vez que la uses te pedirá permiso para usar tus conectores y para usar Claude. Acéptalo solo si la app es tuya o confías en ella.</p>
+    </article>
+  </section>
+
+  <section class="bloque" id="video">
+    <span class="etiqueta">La app del vídeo</span>
+    <article class="ficha">
+      <header><img src="data:image/png;base64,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" alt=""><div><span class="num">Resumen de vídeos</span><h3>Transcripción, resumen y puntos clave de YouTube</h3></div></header>
+      <div class="copiable texto columna"><pre>Créame una app donde pueda pegar un enlace de YouTube y obtener la transcripción, un resumen y los puntos clave del vídeo.</pre><button class="copiar" type="button">Copiar prompt</button></div>
+      <ul class="notas">
+        <li><b>Necesita el conector Firecrawl</b> conectado en Claude: es el que lee la transcripción. Cada vídeo gasta unos 10 créditos de Firecrawl. Lo explico en <a href="https://vickcharles.github.io/guia-conectores-claude/">mi guía de los 5 conectores</a>.</li>
+        <li>Solo funciona con vídeos que tengan subtítulos, del autor o automáticos.</li>
+        <li>El resumen lo escribe Claude con tu cuenta, así que cuenta en tus límites de uso.</li>
+        <li>La mía guarda los últimos vídeos en «Recientes» para volver a abrirlos sin gastar créditos. La tuya puede salir algo distinta: pídele a Claude lo que eches en falta.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="bloque">
+    <span class="etiqueta">Lo que más sorprende</span>
+    <h2>Qué pueden hacer estas apps</h2>
+    <p>Cada app te pide permiso antes de hacer algo en tu ordenador. Hay tres niveles:</p>
+    <div class="niveles">
+      <div class="nivel"><span class="chip">Por defecto</span><p>Solo pueden hacer lo mismo que una página web en el navegador.</p></div>
+      <div class="nivel"><span class="chip">Permisos de la app</span><p>Enviarte <b>notificaciones</b>, escuchar <b>atajos de teclado</b> globales, quedarse <b>siempre encima</b> de otras ventanas o poner un icono en la barra de menús.</p></div>
+      <div class="nivel"><span class="chip">Acceso completo</span><p><b>Abrir programas</b> y leer, modificar o borrar <b>tus archivos</b> sin preguntar cada vez. Solo se puede dar a apps hechas por ti o por tu organización.</p></div>
+    </div>
+    <p class="aviso">Tu permiso cubre la versión actual de la app: si se actualiza, aunque sea con cambios tuyos, Claude te lo vuelve a pedir. Anthropic no revisa las apps antes de instalarlas, así que da acceso completo solo a las que conozcas.</p>
+  </section>
+
+  <section class="bloque">
+    <span class="etiqueta">Para estrenarla</span>
+    <h2>Cinco apps que puedes crear hoy</h2>
+    <div class="ideas">
+      <div class="idea"><span class="num">1</span><p>Créame un temporizador Pomodoro que se quede siempre encima de otras ventanas y me mande una notificación al acabar cada bloque.</p><button class="copiar" type="button">Copiar</button></div>
+      <div class="idea"><span class="num">2</span><p>Créame una app de notas rápidas que se abra con un atajo de teclado, guarde lo que escribo y me deje buscar en mis notas.</p><button class="copiar" type="button">Copiar</button></div>
+      <div class="idea"><span class="num">3</span><p>Créame una app que ordene mi carpeta de Descargas por tipo de archivo y me enseñe antes qué va a mover.</p><button class="copiar" type="button">Copiar</button></div>
+      <div class="idea"><span class="num">4</span><p>Créame una app que lea mi calendario de hoy y me prepare un resumen de cada reunión con lo que tengo pendiente.</p><button class="copiar" type="button">Copiar</button></div>
+      <div class="idea"><span class="num">5</span><p>Créame una app donde pegue un texto y me lo devuelva corregido, más claro y traducido al inglés.</p><button class="copiar" type="button">Copiar</button></div>
+    </div>
+    <p class="para">La 3 necesita acceso completo a tus archivos y la 4, tu calendario conectado en Claude.</p>
+  </section>
+
+  <footer class="cierre">
+    <p><b>¿Te sirvió?</b> Guarda esta guía y sígueme en Instagram, <b>@vickcreador</b>, para más tutoriales de Claude.</p>
+    <p>Guía independiente, sin relación con Anthropic. Pasos comprobados en la app de Claude para Mac y en el anuncio oficial de «Install as app» el 8 de diciembre de 2026; la función está en beta y los menús pueden cambiar.</p>
+  </footer>
+</main>
+
+<script>
+document.querySelectorAll("button.copiar").forEach((b) => {
+  const etiqueta = b.textContent;
+  b.addEventListener("click", () => {
+    const caja = b.closest(".copiable, .idea");
+    const nodo = caja.querySelector("code, pre, p");
+    const texto = nodo.textContent;
+    const hecho = () => { b.textContent = "Copiado"; b.classList.add("ok"); setTimeout(() => { b.textContent = etiqueta; b.classList.remove("ok"); }, 1800); };
+    const seleccionar = () => { const r = document.createRange(); r.selectNodeContents(nodo); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Mantén pulsado para copiar"; };
+    try { navigator.clipboard.writeText(texto).then(hecho, seleccionar); } catch (e) { seleccionar(); }
+  });
+});
+</script>
+
+</body>
+</html>
